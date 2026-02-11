@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GatewayAuditEvent",
+  "type": "object",
+  "required": ["request_id", "team", "model", "status", "latency_ms"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "team": {"type": "string"},
+    "model": {"type": "string"},
+    "status": {"type": "string"},
+    "deny_reason": {"type": ["string", "null"]},
+    "latency_ms": {"type": "integer", "minimum": 0}
+  }
+}

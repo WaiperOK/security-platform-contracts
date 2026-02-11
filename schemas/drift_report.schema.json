@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DriftReport",
+  "type": "object",
+  "required": ["drift_count", "aggregate_risk", "drifts"],
+  "properties": {
+    "drift_count": {"type": "integer", "minimum": 0},
+    "aggregate_risk": {"type": "integer", "minimum": 0, "maximum": 100},
+    "drifts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "severity", "risk_score"],
+        "properties": {
+          "key": {"type": "string"},
+          "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+          "risk_score": {"type": "integer", "minimum": 0, "maximum": 100}
+        }
+      }
+    }
+  }
+}

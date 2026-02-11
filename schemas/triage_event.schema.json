@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TriageEvent",
+  "type": "object",
+  "required": ["severity", "score", "recommended_playbook"],
+  "properties": {
+    "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "recommended_playbook": {"type": ["string", "null"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}
